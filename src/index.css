@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 150 60% 75%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 150 60% 75%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 150 60% 75%;
+
+    --primary: 142 70% 45%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 150 40% 65%;
+
+    --muted: 220 15% 13%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 142 50% 30%;
+    --accent-foreground: 142 70% 80%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 100% 15%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 220 20% 7%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 199 100% 10%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 142 70% 45%;
+
+    --radius: 0.375rem;
+
+    --terminal-glow: 0 0 20px hsla(142, 70%, 45%, 0.15);
+    --terminal-border-glow: 0 0 8px hsla(142, 70%, 45%, 0.1);
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 150 60% 75%;
+    --sidebar-primary: 142 70% 45%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 150 40% 65%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 142 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .terminal-glow {
+    box-shadow: var(--terminal-glow);
+  }
+  .text-glow {
+    text-shadow: 0 0 10px hsla(142, 70%, 45%, 0.5);
+  }
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsla(142, 70%, 45%, 0.03) 2px,
+      hsla(142, 70%, 45%, 0.03) 4px
+    );
+  }
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+}
